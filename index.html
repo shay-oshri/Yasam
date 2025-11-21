@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>טופס בחינה ליחידת היס"מ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Heebo', sans-serif;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0a0a0a 100%);
+      min-height: 100vh;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    .ticker-wrapper {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(90deg, #1e3a5f, #2d5a87, #1e3a5f);
+      padding: 12px 0;
+      z-index: 1000;
+      overflow: hidden;
+      border-bottom: 2px solid #4a90d9;
+    }
+
+    .ticker {
+      display: flex;
+      animation: ticker 20s linear infinite;
+      white-space: nowrap;
+    }
+
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      padding: 0 50px;
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #fff;
+    }
+
+    .ticker-item span {
+      margin: 0 15px;
+      color: #4a90d9;
+    }
+
+    .ticker-item::after {
+      content: '★';
+      margin-right: 50px;
+      color: #ffd700;
+      animation: starPulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @keyframes starPulse {
+      0%, 100% { opacity: 0.5; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 100px 20px 50px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 60px;
+      opacity: 0;
+      animation: fadeInDown 1s ease forwards;
+    }
+
+    .logo {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 30px;
+      background: linear-gradient(145deg, #2d5a87, #1e3a5f);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid #4a90d9;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .logo-text {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, #4a90d9, #87ceeb, #4a90d9);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 3s linear infinite;
+      margin-bottom: 10px;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .subtitle {
+      font-size: 1.2rem;
+      color: #8899a6;
+      font-weight: 300;
+    }
+
+    .section {
+      background: linear-gradient(145deg, rgba(30, 58, 95, 0.3), rgba(10, 10, 10, 0.5));
+      border-radius: 20px;
+      padding: 35px;
+      margin-bottom: 30px;
+      border: 1px solid rgba(74, 144, 217, 0.2);
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInUp 0.8s ease forwards;
+      transition: all 0.4s ease;
+    }
+
+    .section:hover {
+      border-color: rgba(74, 144, 217, 0.5);
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(74, 144, 217, 0.1);
+    }
+
+    .section:nth-child(1) { animation-delay: 0.2s; }
+    .section:nth-child(2) { animation-delay: 0.4s; }
+    .section:nth-child(3) { animation-delay: 0.6s; }
+    .section:nth-child(4) { animation-delay: 0.8s; }
+    .section:nth-child(5) { animation-delay: 1s; }
+    .section:nth-child(6) { animation-delay: 1.2s; }
+    .section:nth-child(7) { animation-delay: 1.4s; }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #4a90d9;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-title::before {
+      content: '';
+      width: 4px;
+      height: 25px;
+      background: linear-gradient(180deg, #4a90d9, #87ceeb);
+      border-radius: 2px;
+    }
+
+    .section-content {
+      font-size: 1.1rem;
+      line-height: 1.9;
+      color: #c5d0db;
+      font-weight: 300;
+    }
+
+    .section-content strong {
+      color: #87ceeb;
+      font-weight: 500;
+    }
+
+    .highlight-box {
+      background: rgba(74, 144, 217, 0.1);
+      border-right: 3px solid #4a90d9;
+      padding: 15px 20px;
+      margin: 15px 0;
+      border-radius: 0 10px 10px 0;
+    }
+
+    .input-section {
+      margin-top: 20px;
+    }
+
+    .input-section textarea {
+      width: 100%;
+      min-height: 120px;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(74, 144, 217, 0.3);
+      border-radius: 12px;
+      padding: 15px;
+      color: #fff;
+      font-family: 'Heebo', sans-serif;
+      font-size: 1rem;
+      resize: vertical;
+      transition: all 0.3s ease;
+    }
+
+    .input-section textarea:focus {
+      outline: none;
+      border-color: #4a90d9;
+      box-shadow: 0 0 20px rgba(74, 144, 217, 0.2);
+    }
+
+    .input-section textarea::placeholder {
+      color: #5a6a7a;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 30px;
+      margin-top: 15px;
+    }
+
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      padding: 12px 25px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 10px;
+      border: 1px solid rgba(74, 144, 217, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .radio-option:hover {
+      border-color: #4a90d9;
+      background: rgba(74, 144, 217, 0.1);
+    }
+
+    .radio-option input[type="radio"] {
+      display: none;
+    }
+
+    .radio-option .checkmark {
+      width: 20px;
+      height: 20px;
+      border: 2px solid #4a90d9;
+      border-radius: 50%;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    .radio-option input[type="radio"]:checked + .checkmark {
+      background: #4a90d9;
+      box-shadow: 0 0 15px rgba(74, 144, 217, 0.5);
+    }
+
+    .radio-option input[type="radio"]:checked + .checkmark::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 8px;
+      height: 8px;
+      background: #fff;
+      border-radius: 50%;
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: #5a6a7a;
+      font-size: 0.9rem;
+      opacity: 0;
+      animation: fadeInUp 1s ease forwards;
+      animation-delay: 1.6s;
+    }
+
+    .decorative-line {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #4a90d9, transparent);
+      margin: 40px 0;
+      animation: lineGlow 2s ease-in-out infinite;
+    }
+
+    @keyframes lineGlow {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ticker-wrapper">
+    <div class="ticker">
+      <div class="ticker-item">יחידת סיור מיוחדת <span>•</span> משטרת ישראל</div>
+      <div class="ticker-item">יחידת סיור מיוחדת <span>•</span> משטרת ישראל</div>
+      <div class="ticker-item">יחידת סיור מיוחדת <span>•</span> משטרת ישראל</div>
+      <div class="ticker-item">יחידת סיור מיוחדת <span>•</span> משטרת ישראל</div>
+      <div class="ticker-item">יחידת סיור מיוחדת <span>•</span> משטרת ישראל</div>
+      <div class="ticker-item">יחידת סיור מיוחדת <span>•</span> משטרת ישראל</div>
+      <div class="ticker-item">יחידת סיור מיוחדת <span>•</span> משטרת ישראל</div>
+      <div class="ticker-item">יחידת סיור מיוחדת <span>•</span> משטרת ישראל</div>
+    </div>
+  </div>
+
+  <div class="container">
+    <header class="header">
+      <div class="logo">
+        <span class="logo-text">יס"מ</span>
+      </div>
+      <h1>טופס בחינה ליחידת היס"מ</h1>
+      <p class="subtitle">משטרת ישראל • יחידת סיור מיוחדת</p>
+    </header>
+
+    <div class="decorative-line"></div>
+
+    <div class="section">
+      <h2 class="section-title">נוהל פתיחה בירי</h2>
+      <div class="section-content">
+        <p>נוהל פתיחה בירי הולך על פי שלושה אמצעים:</p>
+        <div class="highlight-box">
+          <p><strong>אמצעי</strong> - נשקים קרים / חמים</p>
+          <p><strong>כוונה</strong> - אם יש לחשוד את הכוונה לסכן חיי אדם</p>
+          <p><strong>יכולת</strong> - אם יש לחשוד את היכולת הפיזית לסכן חיי אדם</p>
+        </div>
+        <p>במידה ויש לו את שלושת האמצעים האלה, הוא רשאי לירות שלושה יריות לאוויר. במידה והחשוד עוצר - לאזוק ולקחת את הנשק. במידה ולא עוצר - יש לנו את העילה לנטרול גוף תחתון.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 class="section-title">נוהל פיטים</h2>
+      <div class="section-content">
+        <p>ניתן לבצע פיט אך ורק ממנהל המרדף / ממפקד בכיר באירוע כגון: הנהלת משטרה/פיקוד יחידה.</p>
+        <div class="highlight-box">
+          <p>• כאשר האדם ביצע מעל 5 עבירות תנועה</p>
+          <p>• כאשר אדם ביצע ירי מהרכב</p>
+          <p>• כאשר יש מרדף אשר נמשך מעל ל-7 דקות</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 class="section-title">מה זה יס"מ?</h2>
+      <div class="section-content">
+        <p><strong>יחידת סיור מיוחדת</strong></p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 class="section-title">אם יש שוד ויש יממ ומגב בשוד - מה התפקיד של יס"מ?</h2>
+      <div class="section-content">
+        <p>להיות על מחסומים ופטרולים, להטיס מסוק ביחד עם שוטר סיור + כמצלמה.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 class="section-title">למה אתה רוצה להתקבל?</h2>
+      <div class="section-content">
+        <p>פרט את הסיבות שלך:</p>
+        <div class="input-section">
+          <textarea placeholder="כתוב כאן את התשובה שלך..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 class="section-title">האם יש לך ניסיון ביחידה מיוחדת במשטרה?</h2>
+      <div class="section-content">
+        <div class="radio-group">
+          <label class="radio-option">
+            <input type="radio" name="experience" value="yes">
+            <span class="checkmark"></span>
+            <span>כן</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="experience" value="no">
+            <span class="checkmark"></span>
+            <span>לא</span>
+          </label>
+        </div>
+        <div class="input-section" style="margin-top: 20px;">
+          <textarea placeholder="אם כן, פרט על הניסיון שלך..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="decorative-line"></div>
+
+    <footer class="footer">
+      <p>© משטרת ישראל • יחידת סיור מיוחדת</p>
+    </footer>
+  </div>
+</body>
+</html>
